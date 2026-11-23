@@ -705,7 +705,43 @@ Black Friday**. Cùng triết lý `gia.ts` đã ghi: nghiêng về phía có l�
 5. Sau 30/11, giá mọi sản phẩm **bằng đúng giá ngày 26/11**. Chốt an toàn thứ
    hai, và là toàn bộ lý do chọn kiến trúc "chỉ chứa luật".
 
-**Kiểm ngày:** 01/12/2026 · **Trạng thái:** ⏳ chờ kiểm
+**Kiểm ngày:** 01/12/2026 · **Trạng thái:** ⚠️ MỐC NỀN SAI, phải sửa trước khi kiểm
+
+#### 🔴 Sửa mốc nền — phát hiện 23/11/2026
+
+Dự đoán viết "so 27–30/11 với bốn ngày cùng thứ **tuần trước**", tức nền là
+**20–23/11**. Nhưng đọc cấu hình thật trên production hôm nay:
+
+```
+blackfriday2026   batDau 2026-11-19T17:00:00Z  =  20/11/2026 00:00 giờ VN
+                  ketThuc 2026-11-29T17:00:00Z =  30/11/2026 00:00 giờ VN
+```
+
+**Chiến dịch bắt đầu 20/11, không phải 27/11 như QĐ này ghi.** Tuần nền nằm
+trọn trong chiến dịch, nên phép so sẽ đo "chiến dịch tuần hai so với chiến
+dịch tuần một" chứ không phải "có chiến dịch so với không". Ra số nào cũng
+không kết luận được.
+
+**Mốc nền thay thế: 13–16/11/2026** — bốn ngày cùng thứ, nằm trước khi bật.
+
+Bài học: dự đoán ghi ngày theo *ý định* lúc viết, còn chiến dịch thì chủ shop
+sửa trong CMS sau đó. **Trước ngày kiểm phải đọc lại cấu hình THẬT**, đừng tin
+ngày đã chép vào nhật ký hai tháng trước.
+
+#### Bốn việc khác thấy khi kiểm giao diện 23/11/2026
+
+1. **Không có chiến dịch nào cho Tết Nguyên Đán.** `newyear2027` chạy
+   20/12/2026→10/01/2027 là **Tết Dương lịch**. Tết Nguyên Đán 2027 là
+   **06/02/2027** (giao thừa đêm 05/02) — chiến dịch tắt trước đó 27 ngày,
+   đúng lúc mùa mua sắm Tết bắt đầu.
+2. **`newyear2027` khai `chuDe: "black-friday"`** trong khi `src/lib/chu-de.ts`
+   đã có sẵn `tet: { ten: 'Tết', hinh: 'hoa-mai' }` — chủ đề Tết dựng xong
+   nhưng **không chiến dịch nào dùng**.
+3. **Huy hiệu 5% của chiến dịch đứng cạnh -50%, -23%, -18%** của giảm giá sẵn
+   có. Luật đụng độ chạy đúng, nhưng khách đọc ra thông điệp ngược: Black
+   Friday giảm ít hơn ngày thường.
+4. **Dải chữ hứa "NGÀN ƯU ĐÃI"** trên shop 15 sản phẩm, chiến dịch phủ 1 danh
+   mục + 3 sản phẩm. `newyear2027` cũng vậy.
 
 **Tiến độ:** bước 1 xong 29/09 (bảng, module, màn CMS, luật chặn trùng ngày).
 Còn bước 2 giá, bước 3 banner + đồng hồ, bước 4 giao diện.
