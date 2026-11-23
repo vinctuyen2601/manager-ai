@@ -746,6 +746,63 @@ ngày đã chép vào nhật ký hai tháng trước.
 **Tiến độ:** bước 1 xong 29/09 (bảng, module, màn CMS, luật chặn trùng ngày).
 Còn bước 2 giá, bước 3 banner + đồng hồ, bước 4 giao diện.
 
+
+---
+
+## QĐ-24 · 23/11/2026 · 17fishing: KHÔNG thêm chiến dịch Noel; dựng Tết Nguyên Đán
+
+Chủ shop hỏi có nên tạo chiến dịch cho Tết Dương lịch và Noel không.
+
+### Trả lời: không thêm cái nào mới, sửa cái đã có, và dựng Tết Nguyên Đán
+
+**Không đo được bằng số của shop.** `admin/analytics/visits` chỉ có dữ liệu
+từ 23/04/2026, web thật từ tháng 7 — **không có tháng 12 hay tháng 1 nào**.
+Nên phần "Noel có bán được không" là **lập luận, không phải số đo**, và đã nói
+rõ với chủ shop như vậy.
+
+*(Bảng theo tháng trông như lưu lượng rơi một nửa từ tháng 10 — **không phải**.
+Bộ lọc bot QĐ-12 áp từ 22/09 lên mọi khoảng ngày. Đã kiểm trước khi kêu.)*
+
+**Ba lý do không làm Noel:**
+
+1. **Chặn cứng bởi mã.** `chien-dich.service.ts:225` cấm hai chiến dịch đang
+   bật trùng khung ngày. `newyear2027` chiếm 20/12→10/01, chiến dịch Noel
+   20–25/12 nằm gọn trong đó nên **không bật được**.
+2. **Làm loãng.** Đủ cả bốn đợt thì từ 20/11 tới 05/02 là **77 ngày, 60 ngày
+   đang sale — 78%**. Lúc đó 5% không còn là ưu đãi mà là giá bán, và dải chữ
+   + đồng hồ đếm ngược mất tác dụng. QĐ-14 dựng bộ máy này để chiến dịch là
+   **ngoại lệ**.
+3. **Sai tệp khách** *(lập luận)*. Noel ở Việt Nam là dịp của giới trẻ thành
+   thị. Đồ câu cá không phải món quà Noel.
+
+### Đã làm trên production — chủ shop gật
+
+| | trước | sau |
+|---|---|---|
+| `newyear2027` chủ đề | `black-friday` | **`tet`** |
+| `newyear2027` khung ngày | 20/12→10/01 | **25/12→04/01** |
+| `newyear2027` dải chữ | "HÀNG NGÀN ƯU ĐÃI" | "CHÚC MỪNG NĂM MỚI 2027 - ƯU ĐÃI TOÀN SHOP" |
+| `blackfriday2026` dải chữ | "TƯNG BỪNG NGÀN ƯU ĐÃI" | "BLACK FRIDAY - ƯU ĐÃI CẦN LĂNG XÊ & MÁY CÂU" |
+| Tết Nguyên Đán | **không có** | **`tetnguyendan2027` 10/01→05/02, chủ đề `tet`, ĐANG TẮT** |
+
+Lý do đổi chữ: shop có **15 sản phẩm**, chiến dịch phủ 1 danh mục + 3 sản
+phẩm. "Ngàn ưu đãi" là lời hứa khách đếm ngược lại được trong hai giây. Chữ
+mới nói đúng cái đang giảm (danh mục **Cần Lăng Xê** + vài máy câu).
+
+Chủ đề `tet` (`hoa-mai`) đã có sẵn trong `src/lib/chu-de.ts` từ trước, **chưa
+chiến dịch nào dùng**. Nay dùng cho cả hai đợt cuối năm.
+
+### ⬜ Hai thứ chủ shop còn phải chốt
+
+1. **Mức giảm Tết Nguyên Đán**: đang để **5% toàn shop**, là số **chép từ
+   `newyear2027`**, KHÔNG phải đề xuất. Giá là việc của chủ shop.
+2. **Ngày kết thúc 05/02**: giao thừa Đinh Mùi là **đêm 05/02/2027**. Đơn đặt
+   ngày 04/02 gần như không kịp giao trước Tết. Lùi về ~01/02 thì thực tế hơn,
+   nhưng mất mấy ngày cao điểm — chủ shop cân.
+
+**Không có dự đoán.** Hai chiến dịch còn đang tắt; đặt dự đoán lúc chưa biết
+mức giảm cuối là đặt vào khoảng không. Bật rồi sẽ ghi dự đoán riêng.
+
 ---
 
 ### QĐ-15 · GaRutin tạm dừng, dồn sức cho 17fishing
