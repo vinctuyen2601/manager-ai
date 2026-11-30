@@ -66,6 +66,13 @@ review                     5  (toàn 5 sao, không cái nào gắn với đơn)
 ĐƠN HÀNG, TOÀN BỘ LỊCH SỬ 10  (tháng 5, 7, 9 năm 2026)
 ```
 
+**Cập nhật 30/11/2026** (`GET /admin/orders?limit=200`, toàn bộ lịch sử):
+16 đơn web từ 14 khách — 7 giữ (6 `confirmed`, 1 `delivered`), **9 huỷ (56%)**.
+`/admin/analytics/orders` tính doanh thu đơn giữ: 1.500.000đ. Riêng 02–30/11
+có 4 đơn, giữ 2. Món lặp lại nhiều nhất: gà lẻ 70k (Trắng, Mái vàng) và các
+combo cặp trống mái. Mọi đơn `source = web`; đơn chốt qua Zalo vẫn **không**
+nằm trong số này.
+
 Nguồn truy cập 14 ngày: 598 lượt "trực tiếp" áp đảo, máy tìm kiếm chỉ 11 lượt.
 Tỉ lệ trực tiếp cao bất thường như vậy **có thể phần lớn là máy quét**, chưa
 kiểm chứng — xem mục 4.
