@@ -677,6 +677,27 @@ Phần còn lại xem `QUAN-LY.md` mục 8.
 
 ---
 
+## 9b. Khách từ game câu cá (02/12/2026)
+
+Game `~/my-project/fishing3d` chạy ở `https://cauca.17-fishing.com` (R2 + Worker). Chủ shop dùng nó để
+**thu tệp khách**: người chơi đăng nhập bằng số điện thoại để nhận quà trong game.
+
+```
+POST /customer-auth/game-login  {phone, name?}  công khai — số mới tạo khách source='fishing3d',
+                                                 số cũ KHÔNG ghi đè tên/nguồn
+POST /customer-auth/game-reward  token game     đặt game_reward_at MỘT lần / số điện thoại
+lọc tệp khách game:  customers.source = 'fishing3d'
+```
+
+- Token trả về là loại **`game`**, không phải `customer`: `CustomerJwtStrategy` chỉ nhận `customer`, nên token
+  game không gọi được `/customer-auth/me`. Cố ý — số điện thoại không được xác thực, trả token khách thường
+  thì ai gõ số của khách cũ cũng đọc được địa chỉ. **Đừng "thống nhất" hai loại token.**
+- Chủ shop chọn **không** xác thực số (không OTP) để mở rộng tệp. Hệ quả: tệp có lẫn số gõ bừa đúng định dạng.
+- `cauca.17-fishing.com` ghi cứng trong CORS ở `main.ts`, **ngoài** nhánh `CORS_ORIGINS` — đặt biến đó trên
+  máy chủ là danh sách mặc định bị thay hẳn.
+
+---
+
 ## 10. Vận hành
 
 ```
@@ -684,7 +705,7 @@ deploy    push vào main → GitHub Actions → EC2
           rm -rf node_modules && npm ci && build && migration && pm2 restart
           vài phút, KHÔNG có môi trường thử
 kiểm tra  npx tsc -p tsconfig.build.json --noEmit
-migration mới nhất: 1800000000055 — tiếp theo là 056
+migration mới nhất: 1800000000063 (KhachTuGame) — tiếp theo là 064
 CMS + Web Vercel, tự deploy khi push
 ```
 
