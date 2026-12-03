@@ -1285,3 +1285,26 @@ bước đắt nhất; nguyên liệu xấu thì tiền đi vào sinh lại.
    sản phẩm đã sơ chế. Dưới 1/2 thì M0 chưa đủ, hoặc model video không hợp.
 
 **Kiểm ngày:** 3 video đầu hoặc 30/11/2026 · **Trạng thái:** ⏳ chờ kiểm
+
+## QĐ-25 · 03/12/2026 · Game câu cá: nới cho tân thủ, quăng vào ổ, thẻ "cá to vừa thoát"
+
+**Làm gì:** (chủ shop đồng ý sau khi xem số mô phỏng "người mới chỉ lên ~40% cá dính, cá to luôn sổng")
+- Giai đoạn tân thủ 10 → 20 lần quăng; rung báo cá ăn 6 → 10 lần.
+- Cá hướng dẫn ~3 kg (trước 1,6) và mời nhập số điện thoại ngay sau con cá đó.
+- Sổng cá ≥ 1,5 kg: thẻ nói rõ loài + cỡ, gợi ý món đồ cụ thể + Trục 17-Fishing (quà đăng nhập).
+- Hạ giá 4 món đồ đầu game ~30–45%.
+- Quăng vào ổ câu thay cho quăng xa (khó hơn với mọi kiểu người chơi, đo bằng `fishing3d/cong-cu/mo-phong-o-cau.js`).
+
+**Vì sao:** mục tiêu của game là thu tệp khách 17-fishing. Đến 03/12 hệ thống mới có 2 khách tạo sau ngày ra mắt game
+(02/12, 03/12), cả hai 0 đơn — nhiều khả năng là người thử. Lời mời nhập số đặt đúng lúc người chơi vừa lên con cá to.
+
+**Dự đoán** (kiểm 20/12/2026, hoặc sớm hơn nếu đã có phễu đo):
+1. **Số khách `source = 'fishing3d'` tăng lên ≥ 20** — nếu vẫn ≤ 5 thì vấn đề là lượng người vào game (chưa ai biết tới),
+   không phải độ khó hay lúc mời.
+2. Nếu có phễu: **≥ 30% người xong hướng dẫn bấm "Nhận quà"** ở lời mời sau con cá đầu.
+
+**Cẩn thận khi kiểm:** API `/customers/admin/customers` không trả trường `source` — phải lọc bằng truy vấn CSDL hoặc
+thêm trường vào API; đếm theo ngày tạo sẽ lẫn khách web.
+
+**Kiểm ngày:** 20/12/2026 · **Trạng thái:** ⏳ chờ kiểm
+
