@@ -696,6 +696,13 @@ lọc tệp khách game:  customers.source = 'fishing3d'
 - `cauca.17-fishing.com` ghi cứng trong CORS ở `main.ts`, **ngoài** nhánh `CORS_ORIGINS` — đặt biến đó trên
   máy chủ là danh sách mặc định bị thay hẳn.
 
+**Phễu người chơi (03/12/2026):** game gửi `POST /api/track` với `platform='game'`, path `/game/...`, 8 sự kiện
+`game_vao · game_tai_xong · game_xong_hd · game_ca_dau · game_dang_nhap · game_dinh_ca · game_len_ca · game_mat_ca`
+(lý do mất cá ở path: `/game/mat/dut|gay|bong|khung|huyen-thoai|khac`). Đọc: `GET /api/admin/analytics/game?ngay=30`.
+- Game chỉ gửi trên trang thật, bỏ trình duyệt tự động (`navigator.webdriver`) và `?kiemthu` → bài thử playwright
+  không làm bẩn số. Có **1 lượt thử tay** ngày 03/12 (`visitorId = kiem-thu-claude-0312`, path `/game/kiem-thu`).
+- Thêm sự kiện game mới: sửa whitelist `EVENTS` ở BE **trước**, deploy, rồi mới bắn từ game (`js/do-luong.js`).
+
 ---
 
 ## 10. Vận hành

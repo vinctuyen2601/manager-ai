@@ -1305,6 +1305,8 @@ bước đắt nhất; nguyên liệu xấu thì tiền đi vào sinh lại.
 
 **Cẩn thận khi kiểm:** API `/customers/admin/customers` không trả trường `source` — phải lọc bằng truy vấn CSDL hoặc
 thêm trường vào API; đếm theo ngày tạo sẽ lẫn khách web.
+Từ 03/12 có phễu: `GET /api/admin/analytics/game?ngay=30` (sự kiện `game_dang_nhap`, `game_xong_hd`; trừ 1 lượt thử tay
+`kiem-thu-claude-0312`). Tỉ lệ mất cá = `game_mat_ca / game_dinh_ca` — mốc mô phỏng trước khi có rung cảnh báo: ~60%.
 
 **Kiểm ngày:** 20/12/2026 · **Trạng thái:** ⏳ chờ kiểm
 
