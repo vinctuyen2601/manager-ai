@@ -687,7 +687,16 @@ POST /customer-auth/game-login  {phone, name?}  công khai — số mới tạo 
                                                  số cũ KHÔNG ghi đè tên/nguồn
 POST /customer-auth/game-reward  token game     đặt game_reward_at MỘT lần / số điện thoại
 lọc tệp khách game:  customers.source = 'fishing3d'
+GET  /customer-auth/game-save    token game — có tiến trình chưa + tóm tắt {xu,xp,ca}
+POST /customer-auth/game-save    {data, ma?} — chưa có: tạo + cấp mã · có rồi: phải đúng mã
+POST /customer-auth/game-load    {ma} — tải tiến trình về máy mới
 ```
+
+**Tiến trình người chơi (04/12/2026, bảng `game_saves`, migration 064):** mỗi khách MỘT bản, không lịch sử
+(chủ shop: "game vui, ai vào chơi chẳng được"). Mã khôi phục = 1 trong **100 số đẹp** (AAAAAA + ABABAB), đi kèm
+số điện thoại — chỉ để máy mới đăng nhập cùng số không ghi đè nhầm, KHÔNG phải bảo mật. Sai mã 10 lần/10 phút → 429
+(bộ đếm trong bộ nhớ, pm2 restart là xoá). Máy chủ **chỉ nhận bản không lùi xp và số cá** (409 nếu lùi) — ý chủ
+shop "so tổng tiến trình là biết"; phép thử hai máy đã bắt được đúng kiểu đè trắng này ở phía game.
 
 - Token trả về là loại **`game`**, không phải `customer`: `CustomerJwtStrategy` chỉ nhận `customer`, nên token
   game không gọi được `/customer-auth/me`. Cố ý — số điện thoại không được xác thực, trả token khách thường
@@ -712,7 +721,7 @@ deploy    push vào main → GitHub Actions → EC2
           rm -rf node_modules && npm ci && build && migration && pm2 restart
           vài phút, KHÔNG có môi trường thử
 kiểm tra  npx tsc -p tsconfig.build.json --noEmit
-migration mới nhất: 1800000000063 (KhachTuGame) — tiếp theo là 064
+migration mới nhất: 1800000000064 (TienTrinhGame) — tiếp theo là 065
 CMS + Web Vercel, tự deploy khi push
 ```
 
