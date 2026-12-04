@@ -1346,3 +1346,19 @@ Ngoài Khơi ~42/35 → Đầm lầy ~40/~15 → Đại dương ~38/10 — giả
 ở `offshore` / `damlay` / `daiduong`: tỉ lệ `len / dinh` ở ba điểm này phải ≤ ở `reef`.
 
 **Kiểm ngày:** khi có người chơi tới Ngoài Khơi · **Trạng thái:** ⏳ chờ dữ liệu
+
+## QĐ-28 · 04/12/2026 · Game câu cá: mở mọi bãi, sức cá theo bãi, đồ áp đảo kéo một phát
+
+**Làm gì:** (chủ shop: "mở khoá hết cho người chơi trải nghiệm" · "đồ khủng câu cá dưới 1 kg mà không một phát lên
+thì vô lý") Bỏ khoá cấp ở bãi câu, chỉ còn cảnh báo "Khuyên Lv.X+". Mở bãi để lộ kẽ hở — sức cá quy theo cấp người
+chơi nên Lv.5 vào Đầm lầy lên 70% (người đúng cấp 64%) — vá bằng sức cá theo max(cấp, minLv bãi). Thêm `apDao`: đồ
+đủ mạnh so với con cá thì trận bo ngắn lại, quá ngưỡng thì kéo một phát. Commit fishing3d `eb2d410`.
+
+**Số đo** (tự bo khá, 30 trận/bãi): Lv.5 cần pro sau vá — marsh 60 · night 37 · mekong 7 · reef/offshore/damlay/
+đại dương 0%. Đồ Thiên Quân ở hồ: 8/8 cá <1 kg lên trong 0,4 s; đồ tân thủ không bao giờ đạt ngưỡng.
+
+**Còn hở:** shop không khoá cấp — người cấp thấp nhiều tiền mua đồ đỉnh vẫn câu được bãi cao. Chưa sửa, chờ xem có
+xảy ra không.
+
+**Dự đoán:** phễu `game_dinh_ca` sẽ có dòng ở bãi cao từ người chơi dưới minLv, và tỉ lệ `len / dinh` của họ ở đó
+≤ 10%. **Kiểm ngày:** 20/12/2026 · **Trạng thái:** ⏳
