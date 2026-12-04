@@ -1362,3 +1362,14 @@ xảy ra không.
 
 **Dự đoán:** phễu `game_dinh_ca` sẽ có dòng ở bãi cao từ người chơi dưới minLv, và tỉ lệ `len / dinh` của họ ở đó
 ≤ 10%. **Kiểm ngày:** 20/12/2026 · **Trạng thái:** ⏳
+
+### ⚠️ Đính chính QĐ-27 / QĐ-28 (04/12/2026, tối) — phép đo sai
+
+Mọi số mô phỏng của QĐ-26/27/28 đo bằng script gán `save.equip.rod` — game đọc cần ở `save.equip.float`, nên tất cả
+trận đều câu bằng **cần tre** (lực 1.00, cần đúng cấp mạnh 2–3,7×). Hệ quả:
+- "Các điểm cuối đứt dây chắc chắn" (lý do thêm 7 dây QĐ-27) **SAI một phần**: đo lại đúng cần trên bản trước đợt
+  (826a876), người khá lên 88–93% ở mọi điểm, **chỉ Đại dương 73%** (đứt dây). Sau dây mới Đại dương 90% → **dễ hơn**
+  17 điểm, trái nguyên tắc "độ khó chỉ tăng". Các điểm khác ±5 điểm (trong sai số 40 trận). Chờ chủ shop quyết.
+- Số "Lv5 ở điểm cao 0%" (QĐ-28) và "đồ vừa cấp không áp đảo" đo lại đúng cần: áp đảo vẫn 0% ở 11 điểm đầu,
+  Đầm lầy 3%, Đại dương 19% (chưa con nào một phát).
+- Bài học: in `S.rodStrength()` cạnh mọi kết quả mô phỏng. Đã sửa `cong-cu/mo-phong-tu-bo.js`, `mo-phong-bo-ca-to.js`.
