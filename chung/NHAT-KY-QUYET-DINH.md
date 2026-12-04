@@ -1310,3 +1310,25 @@ Từ 03/12 có phễu: `GET /api/admin/analytics/game?ngay=30` (sự kiện `gam
 
 **Kiểm ngày:** 20/12/2026 · **Trạng thái:** ⏳ chờ kiểm
 
+
+## QĐ-26 · 04/12/2026 · Game câu cá: tự bo, trận bo ngắn theo cấp & đồ, XP ×1,5
+
+**Làm gì:** (chủ shop yêu cầu: "chơi nhiều bấm giữ nhiều nhanh chán, tiền và level cày chậm")
+- Nút 🤖 Tự bo lúc đang bo, mở sau 20 lần quăng tân thủ: máy bo ở mức người chơi khá, chạm màn hình là giành lại cần.
+- Trận bo ngắn theo cấp (Lv.20 −24%) và bậc cần + dây (tối đa −25%), trần −50%; nhịp cá vùng dày lên ×√k để tỉ lệ
+  lên cá không đổi. Không áp cho huyền thoại / hàng khủng.
+- XP mỗi con ×1,5 (bảng cấp giữ nguyên).
+
+**Số đo trước khi làm** (`fishing3d/cong-cu/mo-phong-tu-bo.js`, 80 trận/điểm): trận bo ngắn 20–38%, tỉ lệ lên cá lệch
+trong nhiễu ±5 điểm. Tự bo lên cá: hồ đầu 95% · Ao Làng 93% · Đầm 64% · Câu đêm 41% · Mê Kông 9% · Rạn 29%.
+Phát hiện phụ, CHƯA sửa (chưa được hỏi): ở mốc vào cửa với đồ tốt nhất, bot gần hoàn hảo chỉ lên Mê Kông 28%,
+Đầm lầy 8%, Đại dương 0% — gần hết đứt dây.
+
+**Dự đoán** (kiểm 20/12/2026 cùng QĐ-25, bằng `GET /api/admin/analytics/game?ngay=30`):
+1. **Số `game_len_ca` trên mỗi người chơi có ≥ 30 lượt quăng tăng ≥ 25%** so với trước 04/12 (trận ngắn + đỡ mỏi tay).
+2. **Tỉ lệ `game_mat_ca / game_dinh_ca` không giảm quá 5 điểm** — giảm nhiều hơn nghĩa là tự bo / bo nhanh làm game dễ đi.
+
+**Cẩn thận khi kiểm:** phễu không ghi ai bật tự bo — không tách được hiệu ứng của tự bo với bo nhanh. Mẫu người chơi
+tới 04/12 còn rất nhỏ; nếu < 20 người chơi qua 30 lượt quăng thì ghi "chưa đủ mẫu", đừng kết luận.
+
+**Kiểm ngày:** 20/12/2026 · **Trạng thái:** ⏳ chờ kiểm
