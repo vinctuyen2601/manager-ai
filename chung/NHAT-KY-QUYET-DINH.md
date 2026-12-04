@@ -1373,3 +1373,16 @@ trận đều câu bằng **cần tre** (lực 1.00, cần đúng cấp mạnh 2
 - Số "Lv5 ở điểm cao 0%" (QĐ-28) và "đồ vừa cấp không áp đảo" đo lại đúng cần: áp đảo vẫn 0% ở 11 điểm đầu,
   Đầm lầy 3%, Đại dương 19% (chưa con nào một phát).
 - Bài học: in `S.rodStrength()` cạnh mọi kết quả mô phỏng. Đã sửa `cong-cu/mo-phong-tu-bo.js`, `mo-phong-bo-ca-to.js`.
+
+## QĐ-29 · 04/12/2026 · Game câu cá: sửa bẫy kẹt huyền thoại
+
+**Làm gì:** Bộ đếm bảo đảm huyền thoại chỉ đặt lại khi câu ĐƯỢC; mất thì giữ ở ngưỡng → mọi lần cá cắn sau đó đều là
+huyền thoại. Người mới không đăng nhập (đồ khởi đầu) gặp Vua Koi ở con thứ 14 tại hồ đầu, không thắng nổi → kẹt vĩnh
+viễn. Nay mất huyền thoại giữa trận bo thì bộ đếm về 0. fishing3d `1a382a4`.
+
+**Số đo** (mô phỏng hành trình bằng hàm thật, người mới không đăng nhập): trước — 10 giờ, lên 2%, 13 con, kẹt Lv2;
+sau — 2 giờ, Lv4, 70 con, Vua Koi quay lại ~mỗi 30–35 phút. Người khá không đổi.
+
+**Dự đoán:** trên phễu thật, `game_mat_ca` lý do `huyen-thoai` không còn dồn cục ở vài người (trước: mỗi người kẹt
+sinh hàng chục dòng liên tiếp); số người có `game_len_ca` ≥ 20 con tăng so với 03–04/12.
+**Kiểm ngày:** 20/12/2026 · **Trạng thái:** ⏳
