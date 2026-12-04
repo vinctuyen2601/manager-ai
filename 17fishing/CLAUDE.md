@@ -698,6 +698,11 @@ số điện thoại — chỉ để máy mới đăng nhập cùng số không 
 (bộ đếm trong bộ nhớ, pm2 restart là xoá). Máy chủ **chỉ nhận bản không lùi xp và số cá** (409 nếu lùi) — ý chủ
 shop "so tổng tiến trình là biết"; phép thử hai máy đã bắt được đúng kiểu đè trắng này ở phía game.
 
+**Xem người chơi trong CMS (04/12/2026):** Khách hàng → cột "Nguồn" + lọc "🎣 Từ game câu cá"; chi tiết khách có thẻ
+"Game câu cá" (cấp, xu, số cá, **mã khôi phục** để đọc cho người quên mã); trang **Game câu cá** (menu Tổng quan) =
+phễu + lý do mất cá + theo ngày + tệp khách. Cấp lấy từ `_capDo` game gửi kèm — bảng cấp chỉ nằm trong game.
+`nhanQua` có thể > `tuGame`: khách cũ (từ đơn) đăng nhập game nhận quà nhưng nguồn KHÔNG bị ghi đè.
+
 - Token trả về là loại **`game`**, không phải `customer`: `CustomerJwtStrategy` chỉ nhận `customer`, nên token
   game không gọi được `/customer-auth/me`. Cố ý — số điện thoại không được xác thực, trả token khách thường
   thì ai gõ số của khách cũ cũng đọc được địa chỉ. **Đừng "thống nhất" hai loại token.**
@@ -722,7 +727,7 @@ deploy    push vào main → GitHub Actions → EC2
           vài phút, KHÔNG có môi trường thử
 kiểm tra  npx tsc -p tsconfig.build.json --noEmit
 migration mới nhất: 1800000000064 (TienTrinhGame) — tiếp theo là 065
-CMS + Web Vercel, tự deploy khi push
+Web Vercel, tự deploy khi push · CMS: EC2 qua GitHub Actions (rời Vercel 24/11/2026, .github/workflows/deploy.yml)
 ```
 
 Tải tệp tối đa **18 MB** (`MediaController.TOI_DA`), khớp với `src/lib/upload.ts`
