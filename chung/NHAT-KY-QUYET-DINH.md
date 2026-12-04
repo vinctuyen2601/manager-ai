@@ -1332,3 +1332,17 @@ Phát hiện phụ, CHƯA sửa (chưa được hỏi): ở mốc vào cửa v�
 tới 04/12 còn rất nhỏ; nếu < 20 người chơi qua 30 lượt quăng thì ghi "chưa đủ mẫu", đừng kết luận.
 
 **Kiểm ngày:** 20/12/2026 · **Trạng thái:** ⏳ chờ kiểm
+
+## QĐ-27 · 04/12/2026 · Game câu cá: thêm 7 dây Lv.24–40
+
+**Làm gì:** (chủ shop: "tăng số lượng dây cao cấp hơn để bù") Dây mạnh nhất trước dừng ở Thần Hồ (Lv.20, 2,32) nên
+từ Ngoài Khơi trở đi chơi đúng vẫn đứt dây. Thêm Đoạn Lãng 2,42 (Lv.24) … Thiên Quân 3,95 (Lv.40), giá ~0,8 × cần cùng
+cấp; trần lực căng 3,2 → 6.
+
+**Số đo** (bot gần hoàn hảo / người khá, mốc vào cửa): trước Ngoài Khơi 28 · Đầm lầy 8 · Đại dương 0%. Sau: Rạn 48/33 →
+Ngoài Khơi ~42/35 → Đầm lầy ~40/~15 → Đại dương ~38/10 — giảm dần. Đại dương có vách (3,6 → 0%, 3,95 → 38%).
+
+**Dự đoán:** chưa kiểm được bằng số thật — tới 04/12 chưa người chơi nào lên Lv.24. Kiểm khi phễu có `game_len_ca`
+ở `offshore` / `damlay` / `daiduong`: tỉ lệ `len / dinh` ở ba điểm này phải ≤ ở `reef`.
+
+**Kiểm ngày:** khi có người chơi tới Ngoài Khơi · **Trạng thái:** ⏳ chờ dữ liệu
