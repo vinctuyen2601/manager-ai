@@ -741,6 +741,13 @@ POST /game-giai/qua/nhan            token game — nhận mọi quà chờ (UPDA
   điện thoại → chỉ chặn được bằng bước gọi xác minh.
 - Trao giải: **gọi / nhắn Zalo xác minh** trước — số điện thoại game không xác thực. Giải có thưởng thật: **chưa tra
   thủ tục khuyến mại**.
+**Rủ bạn câu cùng + dòng tin (09/12/2026, `game-phong.service`):** phòng ≤ 4 người, mã 6 ký tự, sống 3 giờ, nhịp 3 s.
+**GIỮ TRONG BỘ NHỚ, không CSDL** — deploy / `pm2 restart` là mất phòng đang mở và dòng tin; đã chấp nhận ở quy mô này.
+```
+POST /game-phong {diem} · /game-phong/:ma/vao · /:ma/nhip {tt, ca, chat, sau} · /:ma/roi     token game
+GET  /game-tin?sau=N · POST /game-tin {diem, id, kg}   token không bắt buộc, ≤ 1 tin / 8 s mỗi người/IP
+```
+Người được rủ đi cùng **miễn vé** trong lúc ở phòng; rời phòng ở điểm cần vé thì game đưa về hồ đầu.
 - CMS: Tổng quan → **Giải câu cá** (`/giai-cau-ca`). Trang dùng `message` TĨNH của antd — CMS không bọc `<App>` của
   antd nên `App.useApp()` trả message rỗng, ném lỗi SAU khi lưu: popup không đóng, danh sách không tải lại (đã dính 09/12,
   chủ shop bấm Tạo 3 lần thành 3 giải trùng).

@@ -1426,3 +1426,17 @@ tới 10 chỗ ngồi/map, rút ngẫu nhiên mỗi lần vào, tự chọn tron
 **Dự đoán:** số lượt vào trên mỗi người (`game_vao` soLuot/soNguoi) 10–23/12 **≥ 3,4** (30 ngày tới 09/12: 139/41).
 Tín hiệu yếu — người vào lại còn do quà, giải đấu, quảng bá — chỉ dùng để thấy CHIỀU, không quy công cho cảnh.
 **Kiểm ngày:** 23/12/2026 · **Trạng thái:** ⏳
+
+## QĐ-33 · 09/12/2026 · Game câu cá: giải đấu Hồ dịch vụ, trao thưởng xu, rủ bạn câu cùng, dòng tin
+
+**Làm gì** (chủ shop yêu cầu từng việc; BE `89a9f60`→`5d4f674`, game `9cd1c77`→`0736d23`, CMS `b1e4556`→`4ee7a65`):
+giải đấu lệch giờ hai thể thức (đồ thuê có giải / bá chủ), chống gian lận bằng đồng hồ máy chủ, trao thưởng xu qua
+CMS · rủ bạn câu cùng (phòng ≤ 4 người, người được rủ phải đăng nhập SĐT) · dòng tin "ai vừa lên cá gì".
+Vì sao rủ bạn chứ không ghép người lạ: 41 người / 30 ngày, đông nhất 14 người / ngày → ghép người lạ là phòng trống.
+
+**Số nền** (30 ngày tới 09/12/2026, `GET /admin/analytics/game`): 41 người vào, 12 đăng nhập; 0 giải, 0 phòng.
+
+**Dự đoán (10–23/12):** (a) `game_phong_tao` ≥ 3 lượt và `game_phong_vao` ≥ 2 người — tức có người THẬT SỰ rủ bạn;
+(b) "Giải tuần 2 tháng 12" có ≥ 5 người thi. Dưới mức đó thì hai tính năng chưa có ai dùng — đừng xây tiếp giai đoạn
+2–3 (bóng người câu, đấu trực tiếp) mà tìm cách giới thiệu chúng trước (Zalo OA, bài trên trang shop).
+**Kiểm ngày:** 23/12/2026 · **Trạng thái:** ⏳
