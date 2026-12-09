@@ -734,6 +734,11 @@ POST /game-giai/qua/nhan            token game — nhận mọi quà chờ (UPDA
   trình máy chủ ghi đè bản lưu, xu vừa cộng sẽ mất trong khi máy chủ đã ghi "đã nhận".
 - **TypeORM `UPDATE … RETURNING` trả `[rows, count]`**, không phải `rows` — `game-giai.service` đọc qua `dong()`. Quên là
   `const [x] = …` nhận nguyên MẢNG dòng, không lỗi gì, chỉ sai giá trị (đã dính lúc viết, bắt được nhờ gọi thử).
+- **Chống gian lận bằng API (09/12/2026)** — bản đầu để lọt: thời gian bo là số TỰ KHAI, chỉ cần cách 4 s → script nộp cả
+  90 con một ca (~150 kg so với người thật ~20 kg). Nay: đồng hồ MÁY CHỦ giữa hai lần nộp ≥ bo khai báo + 3 s · ngưỡng bo
+  đồ thuê 12 + 5×kg giây (dưới mọi mẫu mô phỏng trận bo thật) · vào lượt mới thì chốt lượt đang mở · ≤ 8 lượt/giờ ·
+  cờ `nghi_van` khi > 35 kg. **Đừng nới các luật này** nếu chưa đo lại trận bo. Còn lọt: bot chơi đúng nhịp thật, nhiều số
+  điện thoại → chỉ chặn được bằng bước gọi xác minh.
 - Trao giải: **gọi / nhắn Zalo xác minh** trước — số điện thoại game không xác thực. Giải có thưởng thật: **chưa tra
   thủ tục khuyến mại**.
 - CMS: Tổng quan → **Giải câu cá** (`/giai-cau-ca`). Trang dùng `message` TĨNH của antd — CMS không bọc `<App>` của
