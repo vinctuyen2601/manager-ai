@@ -1,7 +1,27 @@
 # Kế hoạch: Hồ câu dịch vụ — thi đấu nhiều người (game câu cá)
 
 Soạn 08/12/2026 theo yêu cầu chủ shop: *"làm hồ câu dịch vụ để có thể cho nhiều người chơi vào thi đấu"*.
-Trạng thái: **ĐỀ XUẤT — chờ chủ shop chốt các câu hỏi ở mục 7.** Chưa viết dòng mã nào.
+Trạng thái: **GIAI ĐOẠN 1 ĐÃ LÊN (09/12/2026)** — BE `89a9f60`+`85f6dbb` (migration 065), game `9cd1c77`, CMS `b1e4556`.
+**Chưa có giải nào được tạo** — chủ shop tạo trong CMS → Tổng quan → Giải câu cá. Giai đoạn 2–3 chưa làm.
+
+### Chủ shop đã chốt (09/12/2026)
+| | Chốt |
+|---|---|
+| Luật điểm | **Tổng ký** |
+| Số lượt | **Không giới hạn** — bảng xếp hạng lấy **lượt tốt nhất** mỗi người (không cộng dồn, khỏi cày) |
+| Đồ | **HAI thể thức**: `thue` đồ thuê ngang nhau, *ăn tiền giải* · `ba_chu` mang đồ riêng, *"bá chủ server"*, xếp hạng khoe |
+| Vé | **Miễn phí** |
+| Giải thưởng | Nhập trong CMS khi tạo giải — **chưa chốt giá trị; chưa tra thủ tục khuyến mại** |
+
+### Đã làm khác kế hoạch gốc — đọc trước khi sửa
+- Không làm điểm câu mới: ca thi chạy ở **hồ đầu + bộ cảnh `hodichvu`** (dãy chòi câu, bảng hiệu), chỗ ngồi gốc.
+- Đồ thuê = Phong Vân + dây PE + giun + phao lông công (`DO_THUE` main.js), qua `S.doThue` — KHÔNG ghi vào
+  `save.equip`. Thi đồ thuê còn tắt: thiên phú lực kéo, sức cá theo cấp (`GIAI_LV` 3), bo nhanh theo cấp, nới tân
+  thủ, nới Lv.≤4, tự bo. Mô phỏng: người khá Lv.1 lên 60/60, Lv.40 57/60, bo 20–55 s/con — ngang nhau thật.
+- Chống gian lận: máy chủ rút sẵn cả ca cá; chỉ số tăng dần; thời gian bo ≥ max(8 s, 4 s × kg) (đồ thuê) /
+  max(1 s, 0,05 s × kg) (bá chủ) — ngưỡng ~40% mức nhanh nhất mô phỏng được; nộp cách nhau ≥ 4 s. Sai thì **từ
+  chối con đó**, 3 lần mới loại cả lượt (1 lần có thể là mạng gửi lại).
+- Ca 10 phút đồ thuê ≈ 10–15 con (mỗi con bo 20–55 s) — nếu thấy chậm, rút `thoiLuong` hoặc nới đồ thuê trong `luat`.
 
 ---
 
@@ -132,7 +152,7 @@ trăm kết nối), phòng 6–10 người, cùng một danh sách cá, bảng �
 
 ---
 
-## 7. Cần chủ shop chốt trước khi làm
+## 7. (Đã chốt 09/12/2026 — xem đầu tệp) Câu hỏi gốc
 
 1. **Giải thưởng** là gì, bao nhiêu, mỗi tuần hay mỗi đợt? (Ảnh hưởng thủ tục khuyến mại — mục 6.)
 2. **Số lượt tính điểm / người / giải**: 1 lượt duy nhất, hay N lượt lấy lượt tốt nhất? (Nhiều lượt = người quay lại nhiều hơn.)

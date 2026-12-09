@@ -717,6 +717,22 @@ phễu + lý do mất cá + theo ngày + tệp khách. Cấp lấy từ `_capDo`
   không làm bẩn số. Có **1 lượt thử tay** ngày 03/12 (`visitorId = kiem-thu-claude-0312`, path `/game/kiem-thu`).
 - Thêm sự kiện game mới: sửa whitelist `EVENTS` ở BE **trước**, deploy, rồi mới bắn từ game (`js/do-luong.js`).
 
+**Giải đấu Hồ dịch vụ (09/12/2026, bảng `game_giai`/`game_luot`, migration 065):** thi lệch giờ, tổng ký, không giới hạn
+lượt (bảng lấy lượt tốt nhất), miễn phí; thể thức `thue` (đồ thuê ngang nhau, có giải) và `ba_chu` (đồ riêng). Kế hoạch +
+những chỗ làm khác kế hoạch: `17fishing/ke-hoach-ho-cau-thi-dau.md`.
+```
+GET  /game-giai                     công khai — giải đang mở + top 10 (+ hạng của mình nếu kèm token game)
+POST /game-giai/:id/vao             token game — tạo lượt, máy chủ rút sẵn cả ca cá
+POST /game-giai/luot/:id/ca {i,tBo} nộp một con; cân lấy từ danh sách máy chủ, không lấy số game gửi
+POST /game-giai/luot/:id/xong       chốt lượt, trả hạng
+admin: GET/POST /admin/game-giai · PATCH /admin/game-giai/:id · GET …/:id/bang (đủ SĐT) · PATCH /admin/game-giai/luot/:id
+```
+- **TypeORM `UPDATE … RETURNING` trả `[rows, count]`**, không phải `rows` — `game-giai.service` đọc qua `dong()`. Quên là
+  `const [x] = …` nhận nguyên MẢNG dòng, không lỗi gì, chỉ sai giá trị (đã dính lúc viết, bắt được nhờ gọi thử).
+- Trao giải: **gọi / nhắn Zalo xác minh** trước — số điện thoại game không xác thực. Giải có thưởng thật: **chưa tra
+  thủ tục khuyến mại**.
+- CMS: Tổng quan → **Giải câu cá** (`/giai-cau-ca`).
+
 ---
 
 ## 10. Vận hành
@@ -726,7 +742,7 @@ deploy    push vào main → GitHub Actions → EC2
           rm -rf node_modules && npm ci && build && migration && pm2 restart
           vài phút, KHÔNG có môi trường thử
 kiểm tra  npx tsc -p tsconfig.build.json --noEmit
-migration mới nhất: 1800000000064 (TienTrinhGame) — tiếp theo là 065
+migration mới nhất: 1800000000065 (GiaiCauCa) — tiếp theo là 066
 Web Vercel, tự deploy khi push · CMS: EC2 qua GitHub Actions (rời Vercel 24/11/2026, .github/workflows/deploy.yml)
 ```
 
