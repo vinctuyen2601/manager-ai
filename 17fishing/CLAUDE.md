@@ -748,6 +748,12 @@ POST /game-phong {diem} · /game-phong/:ma/vao · /:ma/nhip {tt, ca, chat, sau} 
 GET  /game-tin?sau=N · POST /game-tin {diem, id, kg}   token không bắt buộc, ≤ 1 tin / 8 s mỗi người/IP
 ```
 Người được rủ đi cùng **miễn vé** trong lúc ở phòng; rời phòng ở điểm cần vé thì game đưa về hồ đầu.
+
+**⚠ Người chơi ảo + tin ảo (09/12/2026, chủ shop chọn "giả người chơi thật, không NPC"):** mỗi điểm câu có 0–3 người ảo
+trông y như bạn thật (tên dạng "Hùng ·482"), dòng tin trộn tin ảo với tin thật. **Chỉ sinh ở máy người chơi** — dòng tin
+trên máy chủ (`GET /game-tin`) và phễu `admin/analytics/game` là số THẬT 100%. Đọc cảnh trong game đừng suy ra "có
+người chơi". Ba giới hạn trong mã, đừng nới: không ở giải đấu (cả hình lẫn HUD), tên không lấy từ khách thật, tin ảo
+không gửi máy chủ.
 - CMS: Tổng quan → **Giải câu cá** (`/giai-cau-ca`). Trang dùng `message` TĨNH của antd — CMS không bọc `<App>` của
   antd nên `App.useApp()` trả message rỗng, ném lỗi SAU khi lưu: popup không đóng, danh sách không tải lại (đã dính 09/12,
   chủ shop bấm Tạo 3 lần thành 3 giải trùng).
