@@ -726,12 +726,19 @@ POST /game-giai/:id/vao             token game — tạo lượt, máy chủ rú
 POST /game-giai/luot/:id/ca {i,tBo} nộp một con; cân lấy từ danh sách máy chủ, không lấy số game gửi
 POST /game-giai/luot/:id/xong       chốt lượt, trả hạng
 admin: GET/POST /admin/game-giai · PATCH /admin/game-giai/:id · GET …/:id/bang (đủ SĐT) · PATCH /admin/game-giai/luot/:id
+POST /admin/game-giai/:id/trao {customer_id, xu, noi_dung}   trao XU — mỗi người mỗi giải MỘT lần (unique index)
+POST /game-giai/qua/nhan            token game — nhận mọi quà chờ (UPDATE … WHERE nhan_luc IS NULL: hai máy chỉ một nhận)
 ```
+- **Thưởng là XU trong game (bảng `game_qua`, migration 066).** Tiến trình nằm ở máy người chơi nên máy chủ chỉ ghi quà
+  chờ nhận; game hỏi lúc mở / quay lại tab / mở bảng 🏆. Game **không nhận khi hộp mã khôi phục đang mở** — tải tiến
+  trình máy chủ ghi đè bản lưu, xu vừa cộng sẽ mất trong khi máy chủ đã ghi "đã nhận".
 - **TypeORM `UPDATE … RETURNING` trả `[rows, count]`**, không phải `rows` — `game-giai.service` đọc qua `dong()`. Quên là
   `const [x] = …` nhận nguyên MẢNG dòng, không lỗi gì, chỉ sai giá trị (đã dính lúc viết, bắt được nhờ gọi thử).
 - Trao giải: **gọi / nhắn Zalo xác minh** trước — số điện thoại game không xác thực. Giải có thưởng thật: **chưa tra
   thủ tục khuyến mại**.
-- CMS: Tổng quan → **Giải câu cá** (`/giai-cau-ca`).
+- CMS: Tổng quan → **Giải câu cá** (`/giai-cau-ca`). Trang dùng `message` TĨNH của antd — CMS không bọc `<App>` của
+  antd nên `App.useApp()` trả message rỗng, ném lỗi SAU khi lưu: popup không đóng, danh sách không tải lại (đã dính 09/12,
+  chủ shop bấm Tạo 3 lần thành 3 giải trùng).
 
 ---
 
@@ -742,7 +749,7 @@ deploy    push vào main → GitHub Actions → EC2
           rm -rf node_modules && npm ci && build && migration && pm2 restart
           vài phút, KHÔNG có môi trường thử
 kiểm tra  npx tsc -p tsconfig.build.json --noEmit
-migration mới nhất: 1800000000065 (GiaiCauCa) — tiếp theo là 066
+migration mới nhất: 1800000000066 (QuaGame) — tiếp theo là 067
 Web Vercel, tự deploy khi push · CMS: EC2 qua GitHub Actions (rời Vercel 24/11/2026, .github/workflows/deploy.yml)
 ```
 
