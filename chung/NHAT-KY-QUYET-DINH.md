@@ -1386,3 +1386,43 @@ sau — 2 giờ, Lv4, 70 con, Vua Koi quay lại ~mỗi 30–35 phút. Người 
 **Dự đoán:** trên phễu thật, `game_mat_ca` lý do `huyen-thoai` không còn dồn cục ở vài người (trước: mỗi người kẹt
 sinh hàng chục dòng liên tiếp); số người có `game_len_ca` ≥ 20 con tăng so với 03–04/12.
 **Kiểm ngày:** 20/12/2026 · **Trạng thái:** ⏳
+
+## QĐ-30 · 08/12/2026 · Game câu cá: tám việc làm KHÓ lên (mồi đểu, rỉa hết mồi, sóng biển, ổ ẩn)
+
+**Làm gì** (chủ shop yêu cầu, fishing3d `99b1361`): mồi kém cấp điểm câu > 4 cấp thì cá to bị đổi thành con nhỏ và có
+ca cả lượt không cắn · rỉa ăn mồi nhanh gấp đôi, hết mồi thì phao im · sóng biển cao hơn, phao thấp chật vật ở biển
+gió to · vòng ổ ẩn sau 10 giây, ổ đổi chỗ mỗi lần vào điểm. Không mô phỏng lại tỉ lệ lên cá sau tám việc này — đây là
+khó lên CÓ CHỦ Ý, chủ shop đã chọn.
+
+**Số nền** (phễu thật `GET /admin/analytics/game`, 03–09/12/2026): 622 lần dính cá, 522 lên (84%), 96 mất.
+
+**Dự đoán:** tỉ lệ lên/dính cá 10–23/12 vẫn **≥ 78%**. Ngưỡng rộng có chủ ý: ~20 người/tuần, ±5 điểm là nhiễu. Dưới 78%
+nghĩa là tám việc này cộng lại nặng hơn dự tính → xem lại mồi đểu và rỉa mồi trước (hai thứ chạm người mới nhiều nhất).
+**Kiểm ngày:** 23/12/2026 · **Trạng thái:** ⏳
+
+## QĐ-31 · 09/12/2026 · Game câu cá: sửa tường người mới ở Ao Làng; báo đúng "đứt trục" thay "gãy ngọn"
+
+**Làm gì** (fishing3d `2d08f6c`): tới hết Lv.4 — (1) nhả tay thì trục nhả dây, lực căng ≤ 92% khâu yếu; (2) giữ khoan
+dung quá tải của tân thủ 0,4 s (trước chỉ 20 lượt quăng đầu, sau đó 0,25 s). Ghì cứng lúc cá lao vẫn đứt. Lv.5+ không
+đổi; khung cân Ao Làng (số chủ shop tự đặt) không đổi. Kèm sửa lời báo: dây quá tải lúc ghì từng bị báo "gãy ngọn cần"
+— khuyên người chơi mua nhầm cần.
+
+**Số đo** (mô phỏng người mới chơi tay, carbon + PE, Lv.3, 40 con/lượt): Ao Làng 37–40% → **53–55%**; Suối Mỡ Lv.5 cùng
+kiểu chơi (mã không đổi) 48% — hết bậc tụt. Nguyên nhân đo được: cá 3–13 kg vùng tới 1,5× sức dây PE ngay cả khi đã
+nhả. **Đã thử và SAI:** bỏ phạt "chưa đủ tiền mua cần Phong Vân" — 40% → 40%, cần không phải khâu yếu.
+
+**Dự đoán:** (a) lý do `gay` trong `game_mat_ca` 10–23/12 **≤ 3%** số lần mất (03–09/12: 7/96 = 7%) — vì phần lớn ca
+"gãy" cũ thực ra là dây quá tải, nay ghi `dut`. (b) Số người có `game_len_ca` trong 14 ngày **không giảm** so với 19
+người/30 ngày cũ quy đổi (~9/14 ngày), dù QĐ-30 làm khó lên.
+**Kiểm ngày:** 23/12/2026 · **Trạng thái:** ⏳
+
+## QĐ-32 · 09/12/2026 · Game câu cá: cảnh — vật mốc, màu trong sáng, map biển nhiệt đới, 10 chỗ ngồi
+
+**Làm gì** (fishing3d `47c88e0` → `a918419`, chủ shop yêu cầu từng việc): vật mốc 7 map chỉ khác màu (lò gạch, núi đá
+vôi Vân Long, đình + cây đa, hải đăng, tàu mực, núi Bà Đen, quần đảo Thác Bà) · pha màu sau ACES + trời trong + lùi
+sương · mỗi map một hướng nhìn (trước mọi map nhìn Nam → luôn ngược sáng) · map biển nắng, cát trắng, dừa, đàn cá ·
+tới 10 chỗ ngồi/map, rút ngẫu nhiên mỗi lần vào, tự chọn trong bảng 🪑 · khung dọc 75°, nhìn quanh ±90°. Không đổi độ khó.
+
+**Dự đoán:** số lượt vào trên mỗi người (`game_vao` soLuot/soNguoi) 10–23/12 **≥ 3,4** (30 ngày tới 09/12: 139/41).
+Tín hiệu yếu — người vào lại còn do quà, giải đấu, quảng bá — chỉ dùng để thấy CHIỀU, không quy công cho cảnh.
+**Kiểm ngày:** 23/12/2026 · **Trạng thái:** ⏳
