@@ -1440,3 +1440,18 @@ Vì sao rủ bạn chứ không ghép người lạ: 41 người / 30 ngày, đ�
 (b) "Giải tuần 2 tháng 12" có ≥ 5 người thi. Dưới mức đó thì hai tính năng chưa có ai dùng — đừng xây tiếp giai đoạn
 2–3 (bóng người câu, đấu trực tiếp) mà tìm cách giới thiệu chúng trước (Zalo OA, bài trên trang shop).
 **Kiểm ngày:** 23/12/2026 · **Trạng thái:** ⏳
+
+## QĐ-34 · 09/12/2026 · Game câu cá: dẫn khách shop sang game, vá chỗ rời hướng dẫn, nhiệm vụ mời bạn
+
+**Làm gì** (chủ shop duyệt; web `ebc8b47`, game `d1abf58`, BE `96cd968`): thẻ "Câu thử ngay trên điện thoại" ở trang chủ
+(sau sản phẩm) + cuối mọi bài blog — trước đó web shop KHÔNG có liên kết nào sang game; chỉ mời chơi, không hứa quà ·
+hướng dẫn: đo từng bước (`game_hd_buoc`), đứng 15 s thì nhắc vào khung tin, 40 s nút Bỏ qua nổi bật · nhiệm vụ mời bạn
++3.000 xu / bạn mới, tối đa 5.
+
+**Số nền** (30 ngày tới 09/12/2026): 41 người vào game, 40 tải xong, **21 xong hướng dẫn (51%)**, 17 lên con đầu, 13
+đăng nhập. Web shop ~460–860 khách / 30 ngày. Nguồn game từ web shop: 0 (chưa có liên kết).
+
+**Dự đoán (10–23/12):** (a) ≥ 10 người vào game với `utm_source=17fishing` (thẻ web) — tức ≥ ~2% khách shop bấm sang;
+(b) tỉ lệ xong hướng dẫn / tải xong ≥ 60% (từ 51%); (c) `game_hd_buoc` chỉ ra MỘT bước rơi nhiều nhất — dùng nó để sửa
+tiếp, đừng đoán. Dưới (a): thẻ đặt sai chỗ hoặc chữ chưa hấp dẫn — thử đặt trong bài liên quan tới cần câu / ghế trước.
+**Kiểm ngày:** 23/12/2026 · **Trạng thái:** ⏳

@@ -749,6 +749,11 @@ GET  /game-tin?sau=N · POST /game-tin {diem, id, kg}   token không bắt buộ
 ```
 Người được rủ đi cùng **miễn vé** trong lúc ở phòng; rời phòng ở điểm cần vé thì game đưa về hồ đầu.
 
+**Nhiệm vụ mời bạn (09/12/2026, bảng `game_moi`, migration 067):** bạn MỚI (tài khoản tạo trong 2 giờ trước khi vào phòng)
+vào phòng → chủ phòng +3.000 xu qua `game_qua`; mỗi bạn tính một lần, tối đa 5 bạn / người. `GET /game-phong/moi-ban`.
+**Thẻ mời chơi game trên web shop** (`TheGameCauCa`, trang chủ + cuối bài blog): chỉ mời chơi, KHÔNG hứa quà (chủ shop dặn);
+đo bằng `utm_campaign=the-game-trang-chu|the-game-bai-viet`. Sự kiện `game_hd_buoc` (path `hd/<bước>`): người mới rời ở bước nào.
+
 **⚠ Người chơi ảo + tin ảo (09/12/2026, chủ shop chọn "giả người chơi thật, không NPC"):** mỗi điểm câu có 3–5 người ảo
 trông y như bạn thật (chỉ tên gọi, không số — máy chủ cũng trả tên thật dạng này; bảng xếp hạng giải vẫn giữ 3 số), dòng tin trộn tin ảo với tin thật. **Chỉ sinh ở máy người chơi** — dòng tin
 trên máy chủ (`GET /game-tin`) và phễu `admin/analytics/game` là số THẬT 100%. Đọc cảnh trong game đừng suy ra "có
@@ -767,8 +772,9 @@ deploy    push vào main → GitHub Actions → EC2
           rm -rf node_modules && npm ci && build && migration && pm2 restart
           vài phút, KHÔNG có môi trường thử
 kiểm tra  npx tsc -p tsconfig.build.json --noEmit
-migration mới nhất: 1800000000066 (QuaGame) — tiếp theo là 067
-Web Vercel, tự deploy khi push · CMS: EC2 qua GitHub Actions (rời Vercel 24/11/2026, .github/workflows/deploy.yml)
+migration mới nhất: 1800000000067 (MoiBan) — tiếp theo là 068
+Web + CMS: EC2 qua GitHub Actions (cả hai rời Vercel 24/11/2026, .github/workflows/deploy.yml) — Web `output: 'standalone'`.
+Các mục "Vercel" về Web ở dưới (regions sin1, ISR reads, x-vercel-id) là LỊCH SỬ trước 24/11 — đừng đi kiểm Vercel Dashboard
 ```
 
 Tải tệp tối đa **18 MB** (`MediaController.TOI_DA`), khớp với `src/lib/upload.ts`
