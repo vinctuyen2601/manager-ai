@@ -1455,3 +1455,18 @@ hướng dẫn: đo từng bước (`game_hd_buoc`), đứng 15 s thì nhắc v�
 (b) tỉ lệ xong hướng dẫn / tải xong ≥ 60% (từ 51%); (c) `game_hd_buoc` chỉ ra MỘT bước rơi nhiều nhất — dùng nó để sửa
 tiếp, đừng đoán. Dưới (a): thẻ đặt sai chỗ hoặc chữ chưa hấp dẫn — thử đặt trong bài liên quan tới cần câu / ghế trước.
 **Kiểm ngày:** 23/12/2026 · **Trạng thái:** ⏳
+
+## QĐ-35 · 11/12/2026 · Game câu cá: hạ giá huyền thoại mọi màn, tăng kinh nghiệm theo màn
+
+**Làm gì** (chủ shop yêu cầu; game `70e967d`, `89ad2e1`, `857ffd8`): giá bán huyền thoại = cao nhất trong {cần đài cấp
+minLv+2, 2× sử thi, 10× hiếm} của điểm đó, chỉ hạ (Vua Koi 10,4k → 1,9k; Ao Làng 37k → 10,6k; biển khơi 334k → 174k).
+Kinh nghiệm: hệ số theo màn để XP / con không giảm khi sang màn sau, mọi màn ≤ 40 con / cấp; tới Lv40 ~1.244 con (trước
+~1.500, tính qua S.recordCatch, chưa gồm thưởng nhiệm vụ).
+
+**Số nền** (`GET /api/customers/admin/customers?source=fishing3d`, 11/12/2026): 8 người có tiến trình, cao nhất Lv11 (177 con,
+123k xu); người Lv7 giữ 98,7k xu, Lv10 giữ 44k — xu dồn vì cần câu khoá theo CẤP, không theo tiền.
+
+**Dự đoán (kiểm 23/12):** người chơi MỚI (tạo sau 11/12) lên tới Lv7 giữ ≤ 30k xu (người Lv7 cũ: 98,7k). Nếu ai đó
+kêu không đủ xu mua vé / cần thì quy tắc hạ quá tay — xem lại hệ số của màn họ đang đứng. Mẫu rất nhỏ (8 người):
+một người lệch là đủ đổi kết luận, đọc từng người chứ đừng lấy trung bình.
+**Kiểm ngày:** 23/12/2026 · **Trạng thái:** ⏳
