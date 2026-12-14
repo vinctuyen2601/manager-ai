@@ -741,6 +741,13 @@ POST /game-giai/qua/nhan            token game — nhận mọi quà chờ (UPDA
   điện thoại → chỉ chặn được bằng bước gọi xác minh.
 - Trao giải: **gọi / nhắn Zalo xác minh** trước — số điện thoại game không xác thực. Giải có thưởng thật: **chưa tra
   thủ tục khuyến mại**.
+- **Tự động (14/12/2026, migration 068, chủ shop: "admin không cần động tay"):** cột `lap` ('tuan'|'thang') + `thuong`
+  [xu hạng 1, 2, …]. Cron mỗi phút trong `game-giai.service tuDong()`: giải lặp hết giờ → tạo kỳ sau 'mo' (tuần dời 7 ngày,
+  tháng bám tháng lịch, tên tự đổi "tuần N tháng M" / "M/YYYY"); hết giờ + ~11 phút (ca cuối còn nộp cá) → **tự trao xu**
+  vào `game_qua`, chuyển 'da_trao'. Từ đây xu thưởng KHÔNG qua bước gọi xác minh nữa — chủ shop chấp nhận vì thưởng là xu
+  trong game. Lượt nghi vấn (> nghiVanKg) không được tự trao. Dừng chuỗi: sửa kỳ đang chạy về Không lặp (hoặc xoá kỳ sau —
+  `noi_tiep_luc` giữ cho nó không bị tạo lại). Chạy ngay một vòng: `POST /admin/game-giai/tu-dong`. Bật cho "Giải tuần 3
+  tháng 12" (50k/30k/10k) và "Giải vô địch 12/2026" (500k/300k/200k) ngày 14/12.
 **Rủ bạn câu cùng + dòng tin (09/12/2026, `game-phong.service`):** phòng ≤ 4 người, mã 6 ký tự, sống 3 giờ, nhịp 3 s.
 **GIỮ TRONG BỘ NHỚ, không CSDL** — deploy / `pm2 restart` là mất phòng đang mở và dòng tin; đã chấp nhận ở quy mô này.
 ```
@@ -759,7 +766,8 @@ trông y như bạn thật (chỉ tên gọi, không số — máy chủ cũng t
 trên máy chủ (`GET /game-tin`) và phễu `admin/analytics/game` là số THẬT 100%. Đọc cảnh trong game đừng suy ra "có
 người chơi". Ba giới hạn trong mã, đừng nới: không ở giải đấu (cả hình lẫn HUD), tên không lấy từ khách thật, tin ảo
 không gửi máy chủ.
-- CMS: Tổng quan → **Giải câu cá** (`/giai-cau-ca`). Trang dùng `message` TĨNH của antd — CMS không bọc `<App>` của
+- CMS: nhóm **Game → Câu cá → Giải đấu** (`/giai-cau-ca`) / **Người chơi & phễu** (`/game-cau-ca`) — gộp 14/12/2026; game
+  sau thêm một submenu cùng dạng trong `MainLayout.tsx`. Trang dùng `message` TĨNH của antd — CMS không bọc `<App>` của
   antd nên `App.useApp()` trả message rỗng, ném lỗi SAU khi lưu: popup không đóng, danh sách không tải lại (đã dính 09/12,
   chủ shop bấm Tạo 3 lần thành 3 giải trùng).
 
@@ -772,7 +780,7 @@ deploy    push vào main → GitHub Actions → EC2
           rm -rf node_modules && npm ci && build && migration && pm2 restart
           vài phút, KHÔNG có môi trường thử
 kiểm tra  npx tsc -p tsconfig.build.json --noEmit
-migration mới nhất: 1800000000067 (MoiBan) — tiếp theo là 068
+migration mới nhất: 1800000000068 (GiaiLapLai) — tiếp theo là 069
 Web + CMS: EC2 qua GitHub Actions (cả hai rời Vercel 24/11/2026, .github/workflows/deploy.yml) — Web `output: 'standalone'`.
 Các mục "Vercel" về Web ở dưới (regions sin1, ISR reads, x-vercel-id) là LỊCH SỬ trước 24/11 — đừng đi kiểm Vercel Dashboard
 ```

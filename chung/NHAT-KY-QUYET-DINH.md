@@ -1470,3 +1470,17 @@ Kinh nghiệm: hệ số theo màn để XP / con không giảm khi sang màn sa
 kêu không đủ xu mua vé / cần thì quy tắc hạ quá tay — xem lại hệ số của màn họ đang đứng. Mẫu rất nhỏ (8 người):
 một người lệch là đủ đổi kết luận, đọc từng người chứ đừng lấy trung bình.
 **Kiểm ngày:** 23/12/2026 · **Trạng thái:** ⏳
+
+## QĐ-36 · 14/12/2026 · Game câu cá: giải đấu tự lặp, tự đóng, tự trao xu
+
+**Làm gì** (chủ shop yêu cầu; BE `8f6417f`, CMS `8f70210` + `d292a1b`): giải có `lap` tuần/tháng thì hết giờ máy chủ tự mở
+kỳ sau; giải có `thuong` thì tự trao xu theo hạng ~11 phút sau giờ kết thúc. Bật cho hai giải đang mở. Menu CMS gộp thành
+Game → Câu cá. Bỏ bước gọi Zalo xác minh trước khi trao XU (thưởng hiện vật vẫn trao tay).
+
+**Số nền** (14/12/2026, `GET /admin/game-giai`): 3 giải, mọi giải tạo và trao tay; tuần 2 tháng 12: 3 người, đã trao 3 phần.
+
+**Dự đoán:** (a) 20/12/2026 sau 00:15 có "Giải tuần 4 tháng 12" (20/12 00:00 → 26/12 23:59, mở) và "Giải tuần 3 tháng 12" ở
+'da_trao' với số phần quà = min(3, số người có lượt sạch) — không ai bấm gì; (b) 01/01/2027 sau 00:15 tương tự với
+"Giải vô địch 1/2027". Sai (a) thì cron không chạy trên production — kiểm log pm2 `GameGiai` trước khi sửa logic.
+**Kiểm ngày:** 20/12/2026 · **Trạng thái:** ⏳
+
