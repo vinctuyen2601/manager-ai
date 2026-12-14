@@ -767,7 +767,7 @@ trên máy chủ (`GET /game-tin`) và phễu `admin/analytics/game` là số TH
 người chơi". Ba giới hạn trong mã, đừng nới: không ở giải đấu (cả hình lẫn HUD), tên không lấy từ khách thật, tin ảo
 không gửi máy chủ.
 - CMS: nhóm **Game → Câu cá → Giải đấu** (`/giai-cau-ca`) / **Người chơi & phễu** (`/game-cau-ca`). Menu CMS xếp lại
-  14/12/2026 (chủ shop chốt): Tổng quan · Bán hàng · Cửa hàng · Nội dung & SEO · Giao diện & Media · Game · Hệ thống, **tối
+  14/12/2026 (chủ shop chốt): Tổng quan · Bán hàng · Cửa hàng · Quản lý website · Game · Hệ thống, **tối
   đa 2 tầng** (thanh bên ~220px, tầng sâu hơn bị cắt chữ). Game mới = một nhánh con cùng dạng trong `MainLayout.tsx` +
   dòng trong `NHANH_THEO_DUONG` + mục trong `LEAF_ITEMS` (menu khi thu gọn). Trang dùng `message` TĨNH của antd — CMS không bọc `<App>` của
   antd nên `App.useApp()` trả message rỗng, ném lỗi SAU khi lưu: popup không đóng, danh sách không tải lại (đã dính 09/12,
