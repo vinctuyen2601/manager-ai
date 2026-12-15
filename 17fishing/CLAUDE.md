@@ -782,7 +782,9 @@ deploy    push vào main → GitHub Actions → EC2
           rm -rf node_modules && npm ci && build && migration && pm2 restart
           vài phút, KHÔNG có môi trường thử
 kiểm tra  npx tsc -p tsconfig.build.json --noEmit
-migration mới nhất: 1800000000068 (GiaiLapLai) — tiếp theo là 069
+migration mới nhất: 1800000000075 (NhanVienAiNhapCu) — tiếp theo là 076
+  (069–075 = module Nhân viên AI `src/nhan-vien-ai`, phiên khác làm, vào main 15/12/2026 — hồ sơ chưa mô tả, đọc commit
+  06ea1f8. Từ commit đó JWT_SECRET BẮT BUỘC ≥ 32 ký tự, không còn chuỗi dự phòng — thiếu là BE không khởi động.)
 Web + CMS: EC2 qua GitHub Actions (cả hai rời Vercel 24/11/2026, .github/workflows/deploy.yml) — Web `output: 'standalone'`.
 Các mục "Vercel" về Web ở dưới (regions sin1, ISR reads, x-vercel-id) là LỊCH SỬ trước 24/11 — đừng đi kiểm Vercel Dashboard
 ```
