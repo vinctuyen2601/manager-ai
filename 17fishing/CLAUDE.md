@@ -775,6 +775,19 @@ không gửi máy chủ.
 
 ---
 
+**Nhân viên AI (đọc mã 15/12/2026, sơ đồ: https://claude.ai/artifact/L7hBUJSMLTHiBpLkT5tJq1).** Ba tầng: tầng 1 server
+chung Aivora (CHƯA có mã, chỉ cột `ma_goc`/`r2_key` chờ sẵn) · tầng 2 = BE này + CMS nhóm "Nhân viên AI" · tầng 3 = máy local
+của chủ shop ("pc main", mã KHÔNG nằm trong `~/my-project` — thiết kế ở `~/Downloads/CHUYEN-AIVORA-LEN-CMS.md`).
+- Máy CHỈ gọi lên `/api/may/*` bằng header `X-May-Key` (21 đường, 16 quyền danh sách trắng `quyen-may.ts`); cổng quản trị
+  `/admin/nhan-vien-ai/*` dùng JWT CMS. Thêm quyền máy: không bao giờ đăng / xoá / giá / tồn kho / đơn / khách / ngân hàng —
+  `npm run kiem-nhan-vien-ai` dò từ cấm.
+- Máy không đăng được gì: bài nháp + đề xuất sửa (6 trường chữ) vào hộp Duyệt; chủ shop bấm thì áp trong một giao dịch,
+  bản sửa chỉ ghi khi trường chưa bị sửa tay (`ap-de-xuat.ts`), rồi làm mới trang web.
+- `ai_nhat_ky` chỉ thêm và luật `ranh_gioi_cung` bị khoá bằng TRIGGER — đừng "sửa dữ liệu nhanh" bằng UPDATE, sẽ lỗi.
+- Hàng đợi việc: `SKIP LOCKED`; im 2 giờ → về hàng đợi, 3 lần → lỗi. Không có cron — chạy mỗi lần máy hỏi việc.
+- 4 sự kiện thông báo `nhan-vien-ai.*` đã có ở CẢ BE lẫn CMS. Báo tuần tự gửi Chủ nhật 19:40.
+- Rủi ro chưa đo: `/api/may/tep` nhận tới 25 MB qua CloudFront (trần 30 s) — mạng tải lên chậm là 504 không log.
+
 ## 10. Vận hành
 
 ```
@@ -783,8 +796,8 @@ deploy    push vào main → GitHub Actions → EC2
           vài phút, KHÔNG có môi trường thử
 kiểm tra  npx tsc -p tsconfig.build.json --noEmit
 migration mới nhất: 1800000000075 (NhanVienAiNhapCu) — tiếp theo là 076
-  (069–075 = module Nhân viên AI `src/nhan-vien-ai`, phiên khác làm, vào main 15/12/2026 — hồ sơ chưa mô tả, đọc commit
-  06ea1f8. Từ commit đó JWT_SECRET BẮT BUỘC ≥ 32 ký tự, không còn chuỗi dự phòng — thiếu là BE không khởi động.)
+  (069–075 = module Nhân viên AI `src/nhan-vien-ai`, phiên khác làm, vào main 15/12/2026. Từ commit 06ea1f8 JWT_SECRET
+  BẮT BUỘC ≥ 32 ký tự, không còn chuỗi dự phòng — thiếu là BE không khởi động.)
 Web + CMS: EC2 qua GitHub Actions (cả hai rời Vercel 24/11/2026, .github/workflows/deploy.yml) — Web `output: 'standalone'`.
 Các mục "Vercel" về Web ở dưới (regions sin1, ISR reads, x-vercel-id) là LỊCH SỬ trước 24/11 — đừng đi kiểm Vercel Dashboard
 ```
