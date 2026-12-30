@@ -698,7 +698,7 @@ số điện thoại — chỉ để máy mới đăng nhập cùng số không 
 (bộ đếm trong bộ nhớ, pm2 restart là xoá). Máy chủ **chỉ nhận bản không lùi xp và số cá** (409 nếu lùi) — ý chủ
 shop "so tổng tiến trình là biết"; phép thử hai máy đã bắt được đúng kiểu đè trắng này ở phía game.
 
-**Xem người chơi trong CMS (04/12/2026):** Khách hàng → cột "Nguồn" + lọc "🎣 Từ game câu cá"; chi tiết khách có thẻ
+**Xem người chơi trong CMS (04/12/2026; từ 22/12 CMS `b7802e2`: trang Khách hàng chỉ còn người đã mua đơn, người chơi game sang tab **Cần thủ**):** trước đây Khách hàng → cột "Nguồn" + lọc "🎣 Từ game câu cá"; chi tiết khách có thẻ
 "Game câu cá" (cấp, xu, số cá, **mã khôi phục** để đọc cho người quên mã); trang **Game câu cá** (menu Tổng quan) =
 phễu + lý do mất cá + theo ngày + tệp khách. Cấp lấy từ `_capDo` game gửi kèm — bảng cấp chỉ nằm trong game.
 `nhanQua` có thể > `tuGame`: khách cũ (từ đơn) đăng nhập game nhận quà nhưng nguồn KHÔNG bị ghi đè.
@@ -787,6 +787,12 @@ của chủ shop ("pc main", mã KHÔNG nằm trong `~/my-project` — thiết k
 - Hàng đợi việc: `SKIP LOCKED`; im 2 giờ → về hàng đợi, 3 lần → lỗi. Không có cron — chạy mỗi lần máy hỏi việc.
 - 4 sự kiện thông báo `nhan-vien-ai.*` đã có ở CẢ BE lẫn CMS. Báo tuần tự gửi Chủ nhật 19:40.
 - Rủi ro chưa đo: `/api/may/tep` nhận tới 25 MB qua CloudFront (trần 30 s) — mạng tải lên chậm là 504 không log.
+- **15–29/12 thêm (migration 076–088):** video là trung tâm, lịch đăng 3 khung/ngày, máy có quyền `lam-video` + `lap-o`
+  (lấp ô trống, máy chủ chặn > 3/ngày) · việc web hằng ngày (gợi ý 6:20, đo GSC 14/28 ngày) · thư viện năng lực / gói năng
+  lực · kênh TikTok · Copy video quảng cáo · Săn video win · bảng Việc của máy · giới hạn lượt Claude mỗi máy.
+- **⚠ Bài web có thể lên mà KHÔNG ai duyệt:** `ai_cau_hinh_web.tu_dang` = `sau_duyet` (mặc định) | `khong_can_duyet` —
+  chế độ sau tự đồng ý phiếu (người duyệt = "hệ thống") rồi cron 5 phút tự đăng theo `posts.hen_dang_luc`. Máy vẫn không
+  có quyền đăng; MÁY CHỦ đăng. Đọc cài đặt: `GET /admin/nhan-vien-ai/web/cai-dat`.
 
 ## 10. Vận hành
 
@@ -795,7 +801,7 @@ deploy    push vào main → GitHub Actions → EC2
           rm -rf node_modules && npm ci && build && migration && pm2 restart
           vài phút, KHÔNG có môi trường thử
 kiểm tra  npx tsc -p tsconfig.build.json --noEmit
-migration mới nhất: 1800000000075 (NhanVienAiNhapCu) — tiếp theo là 076
+migration mới nhất: 1800000000088 (cài đặt AI khớp máy, giới hạn lượt Claude) — tiếp theo là 089
   (069–075 = module Nhân viên AI `src/nhan-vien-ai`, phiên khác làm, vào main 15/12/2026. Từ commit 06ea1f8 JWT_SECRET
   BẮT BUỘC ≥ 32 ký tự, không còn chuỗi dự phòng — thiếu là BE không khởi động.)
 Web + CMS: EC2 qua GitHub Actions (cả hai rời Vercel 24/11/2026, .github/workflows/deploy.yml) — Web `output: 'standalone'`.
